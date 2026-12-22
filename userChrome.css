@@ -82,7 +82,6 @@
 
 	/* Unread messages */
 	--fb-unread-accent: var(--fb-accent);
-	--fb-unread-weight: 600;
 
 	/* Filled accent */
 	--fb-accent-bg: #0f6cbd;
@@ -114,11 +113,16 @@
 	/* Typography */
 	--fb-font: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "Noto Sans SC", system-ui, sans-serif;
 	--fb-font-display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "Noto Sans SC", system-ui, sans-serif;
-	--fb-text-caption: 0.8571rem;   /* 12px */
-	--fb-text-body: 1rem;           /* 14px */
-	--fb-text-subtitle2: 1.1429rem; /* 16px */
-	--fb-text-subtitle1: 1.4286rem; /* 20px */
-	--fb-text-title3: 1.7143rem;    /* 24px */
+	/* Four levels scale with Thunderbird's interface font setting. */
+	--fb-text-caption: 0.9rem;
+	--fb-text-body: 1rem;
+	--fb-text-subtitle2: 1.125rem;
+	--fb-text-subtitle1: 1.3333rem;
+	--fb-weight-regular: 400;
+	--fb-weight-emphasis: 600;
+	--fb-line-caption: 1.4;
+	--fb-line-list: 1.4;
+	--fb-line-title: 1.3;
 
 	/* Fluent elevation */
 	--fb-shadow-2: 0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
@@ -274,7 +278,7 @@
 
 /* Keep account names distinct without crowding a long folder tree. */
 #folderTree li[data-server-type] > .container > .name {
-	font-weight: 600 !important;
+	font-weight: var(--fb-weight-emphasis) !important;
 	font-size: var(--fb-text-body) !important;
 }
 
@@ -343,7 +347,7 @@
 	background-color: transparent !important;
 	color: var(--fb-accent) !important;
 	font-size: var(--fb-text-caption) !important;
-	font-weight: 600;
+	font-weight: var(--fb-weight-emphasis);
 	font-variant-numeric: tabular-nums;
 }
 
@@ -421,14 +425,17 @@ tr.children:not([data-properties~="dummy"]) .thread-card-button:has(.thread-repl
 .thread-card-subject-container {
 	color: var(--fb-text-primary);
 	font-size: var(--fb-text-body) !important;
-	line-height: 1.35;
 	width: 85%;
+}
+
+#threadTree[rows="thread-card"] .card-container .subject {
+	line-height: var(--fb-line-list);
 }
 
 .card-container .sender {
 	font-size: var(--fb-text-body) !important;
-	font-weight: 500 !important;
-	line-height: 1.35;
+	font-weight: var(--fb-weight-regular) !important;
+	line-height: var(--fb-line-list);
 	margin-block-start: 4px !important;
 	padding-inline-start: 3px !important;
 }
@@ -443,13 +450,13 @@ tr.children:not([data-properties~="dummy"]) .thread-card-button:has(.thread-repl
 /* Sender in brand blue */
 #threadTree[rows="thread-card"] .card-layout[data-properties~="unread"]:not([data-properties~="dummy"], [data-properties~="junk"]) .sender {
 	color: var(--fb-unread-accent) !important;
-	font-weight: var(--fb-unread-weight) !important;
+	font-weight: var(--fb-weight-emphasis) !important;
 }
 
-/* Subject and date */
-#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"]:not([data-properties~="dummy"], [data-properties~="junk"]) :is(.subject, .date) {
+/* Emphasize the unread subject; keep dates secondary in both states. */
+#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"]:not([data-properties~="dummy"], [data-properties~="junk"]) .subject {
 	color: var(--fb-text-primary) !important;
-	font-weight: var(--fb-unread-weight) !important;
+	font-weight: var(--fb-weight-emphasis) !important;
 }
 
 /* Child thread subject font size */
@@ -655,6 +662,7 @@ tree-view#threadTree:not([data-show-grouped-by-sort="true"])[rows="thread-card"]
 /* Dates are secondary, with aligned digits in either message list view. */
 #threadTree[rows="thread-card"] .card-container .date {
 	font-size: var(--fb-text-caption) !important;
+	font-weight: var(--fb-weight-regular) !important;
 	color: var(--fb-text-secondary);
 }
 
@@ -667,7 +675,7 @@ tree-view#threadTree:not([data-show-grouped-by-sort="true"])[rows="thread-card"]
 /* Group headers */
 tree-view[data-show-grouped-by-sort="true"] tr.card-layout[data-properties~="dummy"] .subject {
 	font-size: var(--fb-text-body) !important;
-	font-weight: 600 !important;
+	font-weight: var(--fb-weight-emphasis) !important;
 	color: var(--fb-text-primary) !important;
 }
 
@@ -693,8 +701,8 @@ tree-view[data-show-grouped-by-sort="true"] tr.card-layout[data-properties~="dum
 	margin-block: 0 !important;
 	font-family: var(--fb-font-display) !important;
 	font-size: var(--fb-text-subtitle2) !important;
-	line-height: 1.3 !important;
-	font-weight: 600 !important;
+	line-height: var(--fb-line-title) !important;
+	font-weight: var(--fb-weight-emphasis) !important;
 	color: var(--fb-text-primary) !important;
 }
 
@@ -708,8 +716,8 @@ tree-view[data-show-grouped-by-sort="true"] tr.card-layout[data-properties~="dum
 #threadPaneFolderCount,
 #threadPaneSelectedCount {
 	font-size: var(--fb-text-caption) !important;
-	line-height: 1.3333 !important;
-	font-weight: 400 !important;
+	line-height: var(--fb-line-caption) !important;
+	font-weight: var(--fb-weight-regular) !important;
 	padding: 2px 8px !important;
 	border-radius: 999px !important;
 	background-color: var(--fb-subtle-bg) !important;
@@ -841,15 +849,15 @@ tree-view[data-show-grouped-by-sort="true"] tr.card-layout[data-properties~="dum
 #accountName {
 	font-family: var(--fb-font-display) !important;
 	font-size: var(--fb-text-subtitle1) !important;
-	line-height: 1.3 !important;
-	font-weight: 600 !important;
+	line-height: var(--fb-line-title) !important;
+	font-weight: var(--fb-weight-emphasis) !important;
 }
 
 /* Section labels in panes */
 .calendar-list-header,
 details > summary {
 	font-size: var(--fb-text-body) !important;
-	font-weight: 600 !important;
+	font-weight: var(--fb-weight-emphasis) !important;
 }
 
 
