@@ -16,6 +16,10 @@ To return to the standard appearance, turn off `toolkit.legacyUserProfileCustomi
 
 The light and dark design tokens in `userChrome.css` control the sidebar and tab surfaces. The sidebar and tab icon sections map controls to SVG assets from `Icons`. The interface uses Segoe UI Variable for Latin text and uses Microsoft YaHei UI with a Noto Sans SC fallback for Chinese text, and the folder tree and message list use a four-level text scale tied to Thunderbird's font size. Unread subjects use a heavier weight, while dates stay quiet. The reading pane adds a small inset and a 1.5 line height to plain-text mail. Flowed text and simple HTML paragraphs use a 68ch width limit on wide panes. Table-based and image-rich HTML mail keeps its layout. Thunderbird updates can change the selectors used by custom themes. This fork was tested on Thunderbird 162.0 for Windows 11.
 
+### Choose roomier message cards
+
+In Cards View, open the message list display options and choose three rows for more vertical room. Cards display a local sender initial alongside the sender, subject, and date supplied by Thunderbird. The avatar uses text already present in the message list.
+
 ### Keep Mail and Calendar in the Spaces sidebar
 
 Add this block to your profile's `custom.css` and restart. The Address Book, Tasks, and Chat buttons still appear when focused from the keyboard or when their space is active. The Contacts quick filter remains visible while engaged.

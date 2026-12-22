@@ -58,8 +58,8 @@
 	--fb-control-bg: #ffffff;
 	--fb-control-bg-hover: #f1f0f0;
 	--fb-tab-selected-bg: #ffffff;
-	--fb-card-selected-bg: #cde6f7;
-	--fb-card-selected-unfocused-bg: #e1e1e1;
+	--fb-card-selected-bg: #e8f2fc;
+	--fb-card-selected-unfocused-bg: #edf2f7;
 	--fb-folder-selected-bg: #e7eef9;
 
 	/* Menus & popups */
@@ -409,23 +409,24 @@ tr.children:not([data-properties~="dummy"]) .thread-card-button:has(.thread-repl
 	margin-left: 15px !important;
 }
 
-/* Card layout spacing */
-.thread-card-dynamic-row {
-	gap: 0px !important;
-	row-gap: 0px !important;
-	padding-bottom: 0px !important;
-	margin-bottom: 0px !important;
+/* Leave vertical breathing room between the sender, subject and actions. */
+#threadTree:not(.cards-row-compact) .card-layout:not([data-properties~="dummy"]) .thread-card-dynamic-row {
+	column-gap: 5px;
+	row-gap: 2px;
 }
 
 .thread-card-dynamic-row > .thread-card-button {
-	align-self: end !important;
+	align-self: center;
 }
 
 /* Read subjects are easier to scan at the same scale as sender names. */
 .thread-card-subject-container {
 	color: var(--fb-text-primary);
 	font-size: var(--fb-text-body) !important;
-	width: 85%;
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
 #threadTree[rows="thread-card"] .card-container .subject {
@@ -436,8 +437,7 @@ tr.children:not([data-properties~="dummy"]) .thread-card-button:has(.thread-repl
 	font-size: var(--fb-text-body) !important;
 	font-weight: var(--fb-weight-regular) !important;
 	line-height: var(--fb-line-list);
-	margin-block-start: 4px !important;
-	padding-inline-start: 3px !important;
+	margin-block-start: 0 !important;
 }
 
 /* Unread messages */
@@ -503,8 +503,8 @@ tr.table-layout.selected.current {
 	color: var(--fb-accent) !important;
 }
 
-.thread-card-icon-info {
-	margin-top: -15px;
+#threadTree:not(.cards-row-compact) .card-layout:not([data-properties~="dummy"]) .thread-card-icon-info {
+	margin-block-start: 0;
 }
 
 /* Grouped-by-sort header rows */
@@ -647,10 +647,77 @@ tree-view#threadTree:not([data-show-grouped-by-sort="true"])[rows="thread-card"]
 	border-block-start: 1px solid var(--fb-card-divider) !important;
 }
 
-/* Comfortable inner spacing */
-#threadTree[rows="thread-card"] .card-layout:not([data-properties~="dummy"], .children) > td > .card-container {
-	padding-inline-start: 12px !important;
-	padding-inline-end: 8px !important;
+/* Use the existing sender label to draw a local avatar; no image lookup. */
+#threadTree[rows="thread-card"] .card-layout:not([data-properties~="dummy"]) > td > .card-container {
+	--fb-card-avatar-size: 32px;
+	--fb-card-avatar-gap: 8px;
+	align-items: center;
+	padding-inline-start: calc(10px + var(--fb-card-avatar-size) + var(--fb-card-avatar-gap)) !important;
+	padding-inline-end: 10px !important;
+}
+
+#threadTree.cards-row-compact .card-layout:not([data-properties~="dummy"]) > td > .card-container {
+	--fb-card-avatar-size: 26px;
+}
+
+/* The sender row is the positioning origin, leaving the native status and
+   draggable card affordances untouched. The long letter spacing moves the
+   second glyph beyond the clipped initial, also for full-width characters. */
+#threadTree .card-layout:not([data-properties~="dummy"]) .sender {
+	--fb-avatar-ink: light-dark(#1a558c, #a7cdf8);
+}
+
+#threadTree .card-layout:not([data-properties~="dummy"]) .sender:is([title^="D" i], [title^="M" i], [title^="S" i], [title^="T" i]) {
+	--fb-avatar-ink: light-dark(#81396c, #eab7d9);
+}
+
+#threadTree .card-layout:not([data-properties~="dummy"]) .sender:is([title^="N" i], [title^="O" i], [title^="W" i]) {
+	--fb-avatar-ink: light-dark(#21665a, #a0d9c7);
+}
+
+#threadTree .card-layout:not([data-properties~="dummy"]) .sender::before,
+#threadTree .card-layout:not([data-properties~="dummy"]) .sender::after {
+	position: absolute;
+	inset-block-start: calc(50% + 5px);
+	translate: 0 -50%;
+	pointer-events: none;
+}
+
+#threadTree .card-layout:not([data-properties~="dummy"]) .sender::before {
+	content: "";
+	inset-inline-end: calc(100% + var(--fb-card-avatar-gap));
+	inline-size: var(--fb-card-avatar-size);
+	block-size: var(--fb-card-avatar-size);
+	border-radius: 50%;
+	background-color: color-mix(in srgb, var(--fb-avatar-ink) 15%, var(--fb-card-bg));
+}
+
+#threadTree .card-layout:not([data-properties~="dummy"]) .sender::after {
+	content: attr(title) / "";
+	inset-inline-end: calc(100% + var(--fb-card-avatar-gap) + var(--fb-card-avatar-size) / 2 - 0.55em);
+	inline-size: 1.1em;
+	overflow: hidden;
+	direction: ltr;
+	text-align: start;
+	white-space: nowrap;
+	letter-spacing: 1em;
+	text-transform: uppercase;
+	font-family: "Consolas", "Microsoft YaHei UI", monospace !important;
+	font-size: var(--fb-text-caption);
+	font-weight: var(--fb-weight-emphasis);
+	line-height: 1.3;
+	color: var(--fb-avatar-ink);
+	text-indent: 0.15em;
+}
+
+#threadTree .card-layout:not([data-properties~="dummy"]) .sender:is(:not([title]), [title=""])::after {
+	content: "@" / "";
+}
+
+@media (forced-colors: active) {
+	#threadTree .card-layout:not([data-properties~="dummy"]) .sender::before {
+		outline: 1px solid CanvasText;
+	}
 }
 
 /* Table view */
@@ -864,10 +931,58 @@ details > summary {
    MESSAGE HEADER & READING PANE
    ===================================================== */
 
-/* Keep reading headers aligned with the prose below. */
+/* Put the subject first, followed by sender, date and recipient summary.
+   The full-header mode keeps Thunderbird's original information order. */
+#messageHeader:not([show_header_mode="all"]) {
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 8px 12px;
+	padding: 14px clamp(14px, 3vw, 22px) 8px;
+	background-color: var(--fb-card-bg);
+}
+
+#messageHeader:not([show_header_mode="all"]) > .message-header-row {
+	grid-column: 1 / -1;
+}
+
+#messageHeader:not([show_header_mode="all"]) > #headerSubjectSecurityContainer {
+	grid-row: 1;
+	column-gap: 8px;
+	align-items: start;
+}
+
+#messageHeader:not([show_header_mode="all"]) > :is(#headerSenderToolbarContainer, #expandedtoRow):not([hidden]) {
+	display: contents;
+}
+
+#messageHeader:not([show_header_mode="all"]) #expandedfromRow {
+	grid-area: 2 / 1;
+	min-inline-size: 0;
+	align-self: center;
+}
+
+#messageHeader:not([show_header_mode="all"]) #dateLabel {
+	grid-area: 2 / 2;
+	align-self: center;
+	color: var(--fb-text-secondary);
+	font-variant-numeric: tabular-nums;
+}
+
+#messageHeader:not([show_header_mode="all"]) #expandedtoRow > .header-row-grow {
+	grid-area: 3 / 1 / 4 / -1;
+	min-inline-size: 0;
+	padding: 5px 10px;
+	border-radius: var(--fb-radius-md);
+	background-color: var(--fb-subtle-bg);
+}
+
+#messageHeader:not([show_header_mode="all"]) #header-view-toolbox {
+	grid-area: 4 / 1 / 5 / -1;
+	justify-content: end;
+}
+
 #expandedsubjectBox {
 	font-family: var(--fb-font-display) !important;
-	font-size: 1.2rem !important;
+	font-size: var(--fb-text-subtitle1) !important;
 	line-height: var(--fb-line-title) !important;
 	font-weight: var(--fb-weight-emphasis) !important;
 }
@@ -884,7 +999,7 @@ details > summary {
 }
 
 #expandedfromBox .recipient-avatar {
-	--recipient-avatar-size: 32px;
+	--recipient-avatar-size: 34px;
 	font-size: var(--fb-text-body) !important;
 	color: #fff !important;
 	background-color: #69797e !important;
@@ -3301,8 +3416,8 @@ tr[data-properties~="new"]:not([data-properties~="replied"], [data-properties~="
 		--fb-control-bg: #3a3a3a;
 		--fb-control-bg-hover: #272727;
 		--fb-tab-selected-bg: #303238;
-		--fb-card-selected-bg: #1e3a55;
-		--fb-card-selected-unfocused-bg: #3d3d3d;
+		--fb-card-selected-bg: #223b54;
+		--fb-card-selected-unfocused-bg: #2a3441;
 		--fb-folder-selected-bg: #233146;
 
 		--fb-menu-bg: #2c2c2c;
