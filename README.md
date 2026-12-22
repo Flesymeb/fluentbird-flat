@@ -14,7 +14,7 @@ To return to the standard appearance, turn off `toolkit.legacyUserProfileCustomi
 
 ## Customize
 
-The light and dark design tokens in `userChrome.css` control the sidebar and tab surfaces. The sidebar and tab icon sections map controls to SVG assets from `Icons`. The interface uses Segoe UI Variable for Latin text and uses Microsoft YaHei UI with a Noto Sans SC fallback for Chinese text, and the folder tree and message list use a four-level text scale tied to Thunderbird's font size. Unread subjects use a heavier weight, while dates stay quiet. Plain-text messages have a 1.55 line height, and flowed text has a 72ch width limit on wide panes. Thunderbird updates can change the selectors used by custom themes. This fork was tested on Thunderbird 162.0 for Windows 11.
+The light and dark design tokens in `userChrome.css` control the sidebar and tab surfaces. The sidebar and tab icon sections map controls to SVG assets from `Icons`. The interface uses Segoe UI Variable for Latin text and uses Microsoft YaHei UI with a Noto Sans SC fallback for Chinese text, and the folder tree and message list use a four-level text scale tied to Thunderbird's font size. Unread subjects use a heavier weight, while dates stay quiet. The reading pane adds a small inset and a 1.5 line height to plain-text mail. Flowed text and simple HTML paragraphs use a 68ch width limit on wide panes. Table-based and image-rich HTML mail keeps its layout. Thunderbird updates can change the selectors used by custom themes. This fork was tested on Thunderbird 162.0 for Windows 11.
 
 ### Keep Mail and Calendar in the Spaces sidebar
 

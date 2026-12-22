@@ -773,16 +773,46 @@
 }
 }
 
-/* Reading rhythm for Thunderbird's plain-text MIME renderers. */
+/* On-screen reading layout for plain text and simple paragraph-based HTML. */
 @-moz-document url-prefix("mailbox:"),
                url-prefix("imap:"),
                url-prefix("news:"),
                url-prefix("snews:") {
-	body > :is(.moz-text-plain, .moz-text-flowed) {
-		line-height: 1.55 !important;
-	}
+	@media screen {
+		body > :is(.moz-text-plain, .moz-text-flowed) {
+			margin-inline: clamp(6px, 2vw, 14px);
+			padding-block: 6px 12px;
+			line-height: 1.5 !important;
+		}
 
-	body > .moz-text-flowed {
-		max-inline-size: 72ch;
+		body > .moz-text-flowed {
+			max-inline-size: 68ch;
+		}
+
+		/* Leave table layouts, imagery, and author-styled containers alone. */
+		body > .moz-text-html:has(> :is(p, ol, ul)):not([style], :has(:is(table, img, picture, svg, video, iframe, [style], [width], [align]))) {
+			margin-inline: clamp(6px, 2vw, 14px);
+			padding-block: 8px 14px;
+			max-inline-size: 68ch;
+			line-height: 1.5;
+
+			& > :is(p, ol, ul) {
+				margin-block: 0 0.75em;
+			}
+
+			& > :is(ol, ul) {
+				padding-inline-start: 1.5em;
+			}
+
+			& :is(ol, ul) > li + li {
+				margin-block-start: 0.25em;
+			}
+
+			& :any-link {
+				color: light-dark(#0f5ea7, #8abaff);
+				text-decoration-thickness: 1px;
+				text-underline-offset: 0.14em;
+			}
+		}
 	}
 }
