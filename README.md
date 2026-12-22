@@ -18,7 +18,7 @@ The light and dark design tokens in `userChrome.css` control the sidebar and tab
 
 ### Choose roomier message cards
 
-In Cards View, open the message list display options and choose three rows for more vertical room. Cards display a local sender initial alongside the sender, subject, and date supplied by Thunderbird. The avatar uses text already present in the message list.
+In Cards View, open the message list display options and choose three rows for more vertical room. Message cards display a local sender avatar alongside the sender, subject, and date. Latin names use the first letter, and other senders use a contact icon.
 
 ### Keep Mail and Calendar in the Spaces sidebar
 

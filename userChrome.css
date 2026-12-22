@@ -102,7 +102,7 @@
 	--fb-list-bg: #fafafa;
 	--fb-card-bg: #ffffff;
 	--fb-card-divider: #e9ecf1;
-	--fb-card-hover-bg: #f3f6fa;
+	--fb-card-hover-bg: #f3f3f4;
 
 	/* Compose window */
 	--fb-compose-header-bg: #fafafa;
@@ -647,78 +647,88 @@ tree-view#threadTree:not([data-show-grouped-by-sort="true"])[rows="thread-card"]
 	border-block-start: 1px solid var(--fb-card-divider) !important;
 }
 
-/* Use the existing sender label to draw a local avatar; no image lookup. */
+/* Give the avatar an existing grid cell so the sender's ellipsis cannot clip
+   it. Keep the native read status glyph positioned at the outside edge. */
 #threadTree[rows="thread-card"] .card-layout:not([data-properties~="dummy"]) > td > .card-container {
 	--fb-card-avatar-size: 32px;
-	--fb-card-avatar-gap: 8px;
+	--fb-avatar-ink: light-dark(#1a558c, #a7cdf8);
+	grid-template-columns: var(--fb-card-avatar-size) minmax(0, 1fr);
+	column-gap: 9px;
 	align-items: center;
-	padding-inline-start: calc(10px + var(--fb-card-avatar-size) + var(--fb-card-avatar-gap)) !important;
-	padding-inline-end: 10px !important;
+	padding-inline: 12px 10px !important;
 }
 
 #threadTree.cards-row-compact .card-layout:not([data-properties~="dummy"]) > td > .card-container {
 	--fb-card-avatar-size: 26px;
 }
 
-/* The sender row is the positioning origin, leaving the native status and
-   draggable card affordances untouched. The long letter spacing moves the
-   second glyph beyond the clipped initial, also for full-width characters. */
-#threadTree .card-layout:not([data-properties~="dummy"]) .sender {
-	--fb-avatar-ink: light-dark(#1a558c, #a7cdf8);
-}
-
-#threadTree .card-layout:not([data-properties~="dummy"]) .sender:is([title^="D" i], [title^="M" i], [title^="S" i], [title^="T" i]) {
+#threadTree .card-layout:not([data-properties~="dummy"]) .card-container:has(.sender:is([title^="D" i], [title^="M" i], [title^="S" i], [title^="T" i])) {
 	--fb-avatar-ink: light-dark(#81396c, #eab7d9);
 }
 
-#threadTree .card-layout:not([data-properties~="dummy"]) .sender:is([title^="N" i], [title^="O" i], [title^="W" i]) {
+#threadTree .card-layout:not([data-properties~="dummy"]) .card-container:has(.sender:is([title^="N" i], [title^="O" i], [title^="W" i])) {
 	--fb-avatar-ink: light-dark(#21665a, #a0d9c7);
 }
 
-#threadTree .card-layout:not([data-properties~="dummy"]) .sender::before,
-#threadTree .card-layout:not([data-properties~="dummy"]) .sender::after {
-	position: absolute;
-	inset-block-start: calc(50% + 5px);
-	translate: 0 -50%;
-	pointer-events: none;
-}
-
-#threadTree .card-layout:not([data-properties~="dummy"]) .sender::before {
-	content: "";
-	inset-inline-end: calc(100% + var(--fb-card-avatar-gap));
+#threadTree .card-layout:not([data-properties~="dummy"]) .read-status-column {
+	display: grid;
+	position: relative;
+	place-items: center;
 	inline-size: var(--fb-card-avatar-size);
 	block-size: var(--fb-card-avatar-size);
+	padding: 0;
 	border-radius: 50%;
-	background-color: color-mix(in srgb, var(--fb-avatar-ink) 15%, var(--fb-card-bg));
-}
-
-#threadTree .card-layout:not([data-properties~="dummy"]) .sender::after {
-	content: attr(title) / "";
-	inset-inline-end: calc(100% + var(--fb-card-avatar-gap) + var(--fb-card-avatar-size) / 2 - 0.55em);
-	inline-size: 1.1em;
-	overflow: hidden;
-	direction: ltr;
-	text-align: start;
-	white-space: nowrap;
-	letter-spacing: 1em;
-	text-transform: uppercase;
-	font-family: "Consolas", "Microsoft YaHei UI", monospace !important;
-	font-size: var(--fb-text-caption);
-	font-weight: var(--fb-weight-emphasis);
-	line-height: 1.3;
 	color: var(--fb-avatar-ink);
-	text-indent: 0.15em;
+	background-color: color-mix(in srgb, var(--fb-avatar-ink) 15%, var(--fb-card-bg)) !important;
 }
 
-#threadTree .card-layout:not([data-properties~="dummy"]) .sender:is(:not([title]), [title=""])::after {
-	content: "@" / "";
+#threadTree .card-layout:not([data-properties~="dummy"]) .read-status-column::before {
+	content: var(--fb-avatar-initial, url("Icons/tb/person.svg")) / "";
+	display: grid;
+	place-items: center;
+	font-size: var(--fb-text-body);
+	font-weight: var(--fb-weight-emphasis);
+	line-height: 1;
+}
+
+#threadTree .card-layout:not([data-properties~="dummy"]) .read-status-column .read-status {
+	position: absolute;
+	inset-inline-start: -8px;
 }
 
 @media (forced-colors: active) {
-	#threadTree .card-layout:not([data-properties~="dummy"]) .sender::before {
+	#threadTree .card-layout:not([data-properties~="dummy"]) .read-status-column {
 		outline: 1px solid CanvasText;
 	}
 }
+
+/* Map ASCII initials locally. Other sender names get the contact glyph. */
+#threadTree .card-container:has(.sender[title^="A" i]) { --fb-avatar-initial: "A"; }
+#threadTree .card-container:has(.sender[title^="B" i]) { --fb-avatar-initial: "B"; }
+#threadTree .card-container:has(.sender[title^="C" i]) { --fb-avatar-initial: "C"; }
+#threadTree .card-container:has(.sender[title^="D" i]) { --fb-avatar-initial: "D"; }
+#threadTree .card-container:has(.sender[title^="E" i]) { --fb-avatar-initial: "E"; }
+#threadTree .card-container:has(.sender[title^="F" i]) { --fb-avatar-initial: "F"; }
+#threadTree .card-container:has(.sender[title^="G" i]) { --fb-avatar-initial: "G"; }
+#threadTree .card-container:has(.sender[title^="H" i]) { --fb-avatar-initial: "H"; }
+#threadTree .card-container:has(.sender[title^="I" i]) { --fb-avatar-initial: "I"; }
+#threadTree .card-container:has(.sender[title^="J" i]) { --fb-avatar-initial: "J"; }
+#threadTree .card-container:has(.sender[title^="K" i]) { --fb-avatar-initial: "K"; }
+#threadTree .card-container:has(.sender[title^="L" i]) { --fb-avatar-initial: "L"; }
+#threadTree .card-container:has(.sender[title^="M" i]) { --fb-avatar-initial: "M"; }
+#threadTree .card-container:has(.sender[title^="N" i]) { --fb-avatar-initial: "N"; }
+#threadTree .card-container:has(.sender[title^="O" i]) { --fb-avatar-initial: "O"; }
+#threadTree .card-container:has(.sender[title^="P" i]) { --fb-avatar-initial: "P"; }
+#threadTree .card-container:has(.sender[title^="Q" i]) { --fb-avatar-initial: "Q"; }
+#threadTree .card-container:has(.sender[title^="R" i]) { --fb-avatar-initial: "R"; }
+#threadTree .card-container:has(.sender[title^="S" i]) { --fb-avatar-initial: "S"; }
+#threadTree .card-container:has(.sender[title^="T" i]) { --fb-avatar-initial: "T"; }
+#threadTree .card-container:has(.sender[title^="U" i]) { --fb-avatar-initial: "U"; }
+#threadTree .card-container:has(.sender[title^="V" i]) { --fb-avatar-initial: "V"; }
+#threadTree .card-container:has(.sender[title^="W" i]) { --fb-avatar-initial: "W"; }
+#threadTree .card-container:has(.sender[title^="X" i]) { --fb-avatar-initial: "X"; }
+#threadTree .card-container:has(.sender[title^="Y" i]) { --fb-avatar-initial: "Y"; }
+#threadTree .card-container:has(.sender[title^="Z" i]) { --fb-avatar-initial: "Z"; }
 
 /* Table view */
 #threadTree[rows="thread-row"] tr.table-layout:not(.selected) {
@@ -1018,6 +1028,14 @@ details > summary {
 	font-size: var(--fb-text-caption);
 	color: var(--fb-text-secondary);
 	opacity: 1;
+}
+
+/* Thunderbird uses its selected-item blue for recipient hover by default. */
+@media (forced-colors: none) {
+	#messageHeader :is(.header-recipient, .header-newsgroup):hover {
+		background-color: light-dark(#f0f0f1, #343436) !important;
+		color: inherit !important;
+	}
 }
 
 /* Address book button in recipient row */
@@ -3439,7 +3457,7 @@ tr[data-properties~="new"]:not([data-properties~="replied"], [data-properties~="
 		--fb-list-bg: #1f1f1f;
 		--fb-card-bg: #292929;
 		--fb-card-divider: #373b43;
-		--fb-card-hover-bg: #2d323a;
+		--fb-card-hover-bg: #303031;
 		--fb-compose-header-bg: #1f1f1f;
 		--fb-rail-bg: #22252b;
 		--fb-rail-selected-bg: #283e58;
