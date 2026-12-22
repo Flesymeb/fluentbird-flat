@@ -1,6 +1,6 @@
 # FluentBird Flat
 
-A Windows-first Thunderbird theme based on [FluentBird 2.0](https://github.com/Deathbyteacup/fluentbird/tree/2.0.0). It uses solid backgrounds and monochrome icons for the Spaces toolbar and tabs. The active space has a blue icon and a tinted background. Both light and dark modes use the Thunderbird system theme.
+A Windows-first Thunderbird theme based on [FluentBird 2.0](https://github.com/Deathbyteacup/fluentbird/tree/2.0.0). It uses solid backgrounds and monochrome outline icons for the Spaces toolbar, tabs, folder tree and common mail actions. The active space has a blue icon and a tinted background. Both light and dark modes use the Thunderbird system theme.
 
 ## Install on Thunderbird 162
 
@@ -15,6 +15,26 @@ To return to the standard appearance, turn off `toolkit.legacyUserProfileCustomi
 ## Customize
 
 The light and dark design tokens in `userChrome.css` control the sidebar and tab surfaces. The sidebar and tab icon sections map controls to SVG assets from `Icons`. Thunderbird updates can change the selectors used by custom themes. This fork was tested on Thunderbird 162.0 for Windows 11.
+
+### Hide Address Book and Tasks from the mail workspace
+
+Add this block to your profile's `custom.css` and restart. The two Spaces buttons still appear when focused from the keyboard or when their space is active. The Contacts quick filter remains visible while engaged.
+
+```css
+#spacesToolbar :is(#addressBookButton, #tasksButton):not(:focus, .current) {
+	position: absolute !important;
+	inline-size: 1px !important;
+	block-size: 1px !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	clip-path: inset(50%) !important;
+	pointer-events: none !important;
+}
+
+#qfb-inaddrbook:not([aria-pressed="true"]) {
+	display: none !important;
+}
+```
 
 ## Credits
 

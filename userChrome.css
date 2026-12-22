@@ -19,6 +19,29 @@
    ===================================================== */
 
 :root {
+	/* Shared outline glyphs */
+	--fb-glyph-mail: url("Icons/ic_fluent_mail_20_regular.svg");
+	--fb-glyph-folder: url("Icons/ic_fluent_folder_20_regular.svg");
+	--fb-glyph-inbox: url("Icons/ic_fluent_mail_inbox_20_regular.svg");
+	--fb-glyph-drafts: url("Icons/tb/drafts.svg");
+	--fb-glyph-sent: url("Icons/ic_fluent_send_20_regular.svg");
+	--fb-glyph-outbox: url("Icons/tb/send_clock.svg");
+	--fb-glyph-archive: url("Icons/ic_fluent_archive_20_regular.svg");
+	--fb-glyph-trash: url("Icons/ic_fluent_delete_20_regular.svg");
+	--fb-glyph-junk: url("Icons/ic_fluent_mail_prohibited_20_regular.svg");
+	--fb-glyph-tag: url("Icons/ic_fluent_tag_20_regular.svg");
+	--fb-glyph-template: url("Icons/ic_fluent_document_edit_20_regular.svg");
+	--fb-glyph-search-folder: url("Icons/tb/folder_search.svg");
+	--fb-glyph-reply: url("Icons/ic_fluent_arrow_reply_20_regular.svg");
+	--fb-glyph-reply-all: url("Icons/ic_fluent_arrow_reply_all_20_regular.svg");
+	--fb-glyph-reply-list: url("Icons/ic_fluent_people_list_20_regular.svg");
+	--fb-glyph-forward: url("Icons/ic_fluent_arrow_forward_20_regular.svg");
+	--fb-glyph-get-mail: url("Icons/ic_fluent_arrow_sync_20_regular.svg");
+	--fb-glyph-compose: url("Icons/ic_fluent_compose_20_regular.svg");
+	--fb-glyph-filter: url("Icons/ic_fluent_filter_20_regular.svg");
+	--fb-glyph-display: url("Icons/ic_fluent_options_20_regular.svg");
+	--fb-glyph-more: url("Icons/tb/more_horizontal.svg");
+
 	/* Brand */
 	--fb-accent: #0f6cbd;
 	--fb-accent-hover: #115ea3;
@@ -241,7 +264,7 @@
 	inline-size: 16px;
 	block-size: 16px;
 	background-color: currentColor;
-	mask: url("Icons/ic_fluent_arrow_sync_20_regular.svg") center / contain no-repeat;
+	mask: var(--fb-glyph-get-mail) center / contain no-repeat;
 	forced-color-adjust: none;
 }
 
@@ -259,144 +282,51 @@
 	margin-top: 10px !important;
 }
 
-/* Remove Thunderbird's own folder icon image */
-#folderTree li .icon {
+/* Folder boundaries, unread badges, error/loading indicators and custom
+   colors still use Thunderbird's own state and layout. */
+#folderTree li:not([data-is-busy="true"], [data-has-error="true"], .tls-error) > .container > .icon {
 	content: none !important;
 	display: block !important;
-	overflow: hidden !important;
+	background-color: var(--fb-text-secondary);
+	mask: var(--fb-folder-glyph, var(--fb-glyph-folder)) center / contain no-repeat;
+	forced-color-adjust: none;
 }
 
-/* Folder icon overrides */
-#folderTree li[data-folder-type="inbox"] > .container > .icon {
-	mask-image: url("Icons/inbox.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #5aa4ef !important;
-}
-#folderTree li[data-folder-type="inbox"] > .container > .icon[style*="--icon-color"] {
-	background-color: var(--icon-color) !important;
+#folderTree li.selected:not([data-is-busy="true"], [data-has-error="true"], .tls-error) > .container > .icon {
+	background-color: var(--fb-accent);
 }
 
-/* Drafts & Sent */
-#folderTree li[data-folder-type="drafts"] > .container > .icon {
-	background-image: url("Icons/drafts.svg") !important;
-	background-repeat: no-repeat !important;
-	background-size: 16px 16px !important;
-	background-position: center !important;
-	mask-image: url("Icons/drafts.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: var(--folder-color-draft) !important;
+@media (forced-colors: none) {
+	#folderTree li:not([data-is-busy="true"], [data-has-error="true"], .tls-error) > .container > .icon[style*="--icon-color"] {
+		background-color: var(--icon-color);
+	}
 }
 
-#folderTree li[data-folder-type="sent"] > .container > .icon {
-	background-image: url("Icons/sent.svg") !important;
-	background-repeat: no-repeat !important;
-	background-size: 16px 16px !important;
-	background-position: center !important;
-	mask-image: url("Icons/sent.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: var(--folder-color-sent) !important;
+@media (forced-colors: active) {
+	#folderTree li:not([data-is-busy="true"], [data-has-error="true"], .tls-error) > .container > .icon {
+		background-color: currentColor;
+	}
 }
 
-#folderTree li[data-folder-type="junk"] > .container > .icon {
-	mask-image: url("Icons/junk.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #df4646 !important;
-}
+#folderTree li { --fb-folder-glyph: var(--fb-glyph-folder); }
+#folderTree li[data-server-type]      { --fb-folder-glyph: var(--fb-glyph-mail); }
+#folderTree li:is([data-server-type="imap"], [data-server-type="pop3"], [data-server-type="ews"], [data-server-type="graph"])[data-server-secure="true"] { --fb-folder-glyph: url("Icons/tb/mail_shield.svg"); }
+#folderTree li[data-server-type="none"] { --fb-folder-glyph: var(--fb-glyph-folder); }
+#folderTree li[data-server-type="rss"]  { --fb-folder-glyph: url("Icons/ic_fluent_rss_20_regular.svg"); }
+#folderTree li[data-server-type="nntp"] { --fb-folder-glyph: url("Icons/ic_fluent_globe_20_regular.svg"); }
+#folderTree li[data-server-type="nntp"][data-server-secure="true"] { --fb-folder-glyph: url("Icons/tb/globe_shield.svg"); }
+#folderTree li[data-server-type="nntp"] > ul li:not([data-folder-type]) { --fb-folder-glyph: url("Icons/ic_fluent_news_20_regular.svg"); }
 
-#folderTree li[data-folder-type="trash"] > .container > .icon {
-	mask-image: url("Icons/trash.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #8785a3 !important;
-}
-
-#folderTree li[data-folder-type="archive"] > .container > .icon {
-	mask-image: url("Icons/archive.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #8785a3 !important;
-}
-
-#folderTree li[data-folder-type="outbox"] > .container > .icon {
-	mask-image: url("Icons/outbox.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #6aadb5 !important;
-}
-
-/* Templates Icon */
-#folderTree li[data-folder-type="templates"] > .container > .icon {
-	mask-image: url("Icons/templates.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #21a366 !important; /* replace with your preferred colour */
-}
-#folderTree li[data-folder-type="templates"] > .container > .icon[style*="--icon-color"] {
-	background-color: var(--icon-color) !important;
-}
-
-/* Generic folder icon */
-#folderTree li:not([data-folder-type]) > .container > .icon {
-	mask-image: url("Icons/folder.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #ffcc42 !important;
-}
-#folderTree li:not([data-folder-type]) > .container > .icon[style*="--icon-color"] {
-	background-color: var(--icon-color) !important;
-}
-
-/* Saved search folder icon */
-#folderTree li[data-folder-type="virtual"] > .container > .icon {
-	mask-image: url("Icons/folder-search.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #1da0e4 !important;
-}
-
-/* Tag folder icons */
-#folderTree li[data-tag-key] > .container > .icon {
-	width: 16px !important;
-	height: 16px !important;
-	background-color: var(--icon-color) !important;
-	mask-image: url("Icons/ic_fluent_tag_24_filled.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-}
-
-/* Built-in tag colours */
-#folderTree li[data-tag-key="$label1"] > .container > .icon { background-color: var(--tag-\$label1-backcolor) !important; }
-#folderTree li[data-tag-key="$label2"] > .container > .icon { background-color: var(--tag-\$label2-backcolor) !important; }
-#folderTree li[data-tag-key="$label3"] > .container > .icon { background-color: var(--tag-\$label3-backcolor) !important; }
-#folderTree li[data-tag-key="$label4"] > .container > .icon { background-color: var(--tag-\$label4-backcolor) !important; }
-#folderTree li[data-tag-key="$label5"] > .container > .icon { background-color: var(--tag-\$label5-backcolor) !important; }
-
-/* Mail Account Icon */
-#folderTree li[data-server-type] > .container > .icon {
-	list-style-image: none !important;
-	width: 16px !important;
-	height: 16px !important;
-	mask-image: url("Icons/ic_fluent_mail_all_24_filled.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #5aa4ef !important;
-}
+#folderTree li[data-folder-type="inbox"]     { --fb-folder-glyph: var(--fb-glyph-inbox); }
+#folderTree li[data-folder-type="drafts"]    { --fb-folder-glyph: var(--fb-glyph-drafts); }
+#folderTree li[data-folder-type="sent"]      { --fb-folder-glyph: var(--fb-glyph-sent); }
+#folderTree li[data-folder-type="outbox"]    { --fb-folder-glyph: var(--fb-glyph-outbox); }
+#folderTree li[data-folder-type="templates"] { --fb-folder-glyph: var(--fb-glyph-template); }
+#folderTree li[data-folder-type="junk"]      { --fb-folder-glyph: var(--fb-glyph-junk); }
+#folderTree li[data-folder-type="trash"]     { --fb-folder-glyph: var(--fb-glyph-trash); }
+#folderTree li[data-folder-type="archive"]   { --fb-folder-glyph: var(--fb-glyph-archive); }
+#folderTree li[data-folder-type="virtual"]   { --fb-folder-glyph: var(--fb-glyph-search-folder); }
+#folderTree li[data-tag-key]                 { --fb-folder-glyph: var(--fb-glyph-tag); }
 
 /* Folder mode headings: no line under the header, faint lines between modes */
 #folderTree > li.unselectable:first-of-type > .mode-container {
@@ -447,10 +377,19 @@ ol[role="tree"] .container .twisty {
 	border-bottom: 0px !important;
 }
 
-/* Filter and display button icons */
-#threadPaneDisplayButton,
-#displayButton {
-	background-image: url("Icons/list.svg") !important;
+/* Use the same outline glyph in the message list display control. */
+#threadPaneDisplayButton {
+	background-image: none !important;
+}
+
+#threadPaneDisplayButton::before {
+	content: "";
+	display: block;
+	inline-size: 16px;
+	block-size: 16px;
+	background-color: currentColor;
+	mask: var(--fb-glyph-display) center / contain no-repeat;
+	forced-color-adjust: none;
 }
 
 /* Hide thread reply count controls */
@@ -660,7 +599,9 @@ tree-view[data-show-grouped-by-sort="true"] tr.card-layout[data-properties~="dum
 
 /* Empty pane placeholder icon */
 #placeholderNoMessages::before {
-	background-image: url("Icons/mail.svg") !important;
+	background-image: none !important;
+	background-color: var(--fb-text-secondary);
+	mask: var(--fb-glyph-mail) center / contain no-repeat;
 }
 
 /* List header indent */
@@ -833,17 +774,17 @@ tree-view[data-show-grouped-by-sort="true"] tr.card-layout[data-properties~="dum
 :is(#threadPaneQuickFilterButton, #qfb-sticky, #qfb-unread, #qfb-starred,
     #qfb-inaddrbook, #qfb-tags, #qfb-attachment)[aria-pressed="true"]::before {
 	background-color: var(--fb-accent) !important;
-	mask-image: var(--fb-qi-on) !important;
+	mask-image: var(--fb-qi) !important;
 }
 
-#threadPaneQuickFilterButton { --fb-qi: url("Icons/ic_fluent_filter_20_regular.svg");        --fb-qi-on: url("Icons/ic_fluent_filter_20_filled.svg"); }
+#threadPaneQuickFilterButton { --fb-qi: url("Icons/ic_fluent_filter_20_regular.svg"); }
 #qfd-dropdown                { --fb-qi: url("Icons/ic_fluent_filter_20_regular.svg"); }
-#qfb-sticky                  { --fb-qi: url("Icons/ic_fluent_pin_20_regular.svg");           --fb-qi-on: url("Icons/ic_fluent_pin_20_filled.svg"); }
-#qfb-unread                  { --fb-qi: url("Icons/ic_fluent_mail_unread_20_regular.svg");   --fb-qi-on: url("Icons/ic_fluent_mail_unread_20_filled.svg"); }
-#qfb-starred                 { --fb-qi: url("Icons/ic_fluent_star_20_regular.svg");          --fb-qi-on: url("Icons/ic_fluent_star_20_filled.svg"); }
-#qfb-inaddrbook              { --fb-qi: url("Icons/ic_fluent_book_contacts_20_regular.svg"); --fb-qi-on: url("Icons/ic_fluent_book_contacts_20_filled.svg"); }
-#qfb-tags                    { --fb-qi: url("Icons/ic_fluent_tag_20_regular.svg");           --fb-qi-on: url("Icons/ic_fluent_tag_20_filled.svg"); }
-#qfb-attachment              { --fb-qi: url("Icons/ic_fluent_attach_20_regular.svg");        --fb-qi-on: url("Icons/ic_fluent_attach_20_filled.svg"); }
+#qfb-sticky                  { --fb-qi: url("Icons/ic_fluent_pin_20_regular.svg"); }
+#qfb-unread                  { --fb-qi: url("Icons/ic_fluent_mail_unread_20_regular.svg"); }
+#qfb-starred                 { --fb-qi: url("Icons/ic_fluent_star_20_regular.svg"); }
+#qfb-inaddrbook              { --fb-qi: url("Icons/ic_fluent_book_contacts_20_regular.svg"); }
+#qfb-tags                    { --fb-qi: url("Icons/ic_fluent_tag_20_regular.svg"); }
+#qfb-attachment              { --fb-qi: url("Icons/ic_fluent_attach_20_regular.svg"); }
 
 /* Search icon inside the filter box */
 .qfb-search-button-icon {
@@ -1035,7 +976,7 @@ notification-message {
 	box-sizing: border-box !important;
 	width: 18px !important;
 	height: 18px !important;
-	color: var(--fb-accent) !important;
+	color: inherit !important;
 }
 
 .toolbarbutton-icon {
@@ -1098,66 +1039,73 @@ notification-message {
 	left: 6px;
 	top: 50%;
 	transform: translateY(-50%);
-	mask-image: url("Icons/more.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: contain !important;
-	background-color: #5aa4ef !important;
+	mask: var(--fb-glyph-more) center / contain no-repeat !important;
+	background-color: currentColor !important;
 	pointer-events: none;
 }
 
-/* Header button icons */
-#hdrReplyButton .toolbarbutton-icon,
-#hdrReplyToSenderButton .toolbarbutton-icon,
-#hdrReplyAllButton .toolbarbutton-icon,
-#hdrReplyListButton .toolbarbutton-icon,
-#hdrForwardButton .toolbarbutton-icon,
-#hdrArchiveButton .toolbarbutton-icon,
-#hdrJunkButton .toolbarbutton-icon,
-#hdrTrashButton .toolbarbutton-icon {
+/* Same outline glyphs in the unified toolbar and message header. A masked
+   icon takes the button's foreground and follows native disabled opacity. */
+:is(
+	#hdrReplyButton,
+	#hdrReplyToSenderButton,
+	#hdrReplyAllButton,
+	#hdrReplyListButton,
+	#hdrForwardButton,
+	#hdrArchiveButton,
+	#hdrJunkButton,
+	#hdrTrashButton
+) .toolbarbutton-icon {
 	list-style-image: none !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	width: 16px !important;
-	height: 16px !important;
+	inline-size: 16px !important;
+	block-size: 16px !important;
+	background-color: currentColor !important;
+	mask: var(--fb-action-icon) center / contain no-repeat !important;
+	forced-color-adjust: none;
 }
 
-#hdrReplyButton .toolbarbutton-icon,
-#hdrReplyToSenderButton .toolbarbutton-icon {
-	mask-image: url("Icons/reply.svg") !important;
-	background-color: #b566bf !important;
+#unifiedToolbarContent :is(
+	.write-message,
+	.get-messages,
+	.synchronize,
+	.reply,
+	.reply-all,
+	.reply-to-list,
+	.forward-inline,
+	.forward-attachment,
+	.archive,
+	.junk,
+	.delete,
+	.tag-message,
+	.folder-location,
+	.quick-filter-bar
+) .button-icon {
+	content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'/%3E") !important;
+	background-color: currentColor !important;
+	mask: var(--fb-action-icon) center / contain no-repeat !important;
+	forced-color-adjust: none;
 }
 
-#hdrReplyAllButton .toolbarbutton-icon {
-	mask-image: url("Icons/reply-all.svg") !important;
-	background-color: #b566bf !important;
-}
+:is(#hdrReplyButton, #hdrReplyToSenderButton) { --fb-action-icon: var(--fb-glyph-reply); }
+#hdrReplyAllButton { --fb-action-icon: var(--fb-glyph-reply-all); }
+#hdrReplyListButton { --fb-action-icon: var(--fb-glyph-reply-list); }
+#hdrForwardButton { --fb-action-icon: var(--fb-glyph-forward); }
+#hdrArchiveButton { --fb-action-icon: var(--fb-glyph-archive); }
+#hdrJunkButton { --fb-action-icon: var(--fb-glyph-junk); }
+#hdrTrashButton { --fb-action-icon: var(--fb-glyph-trash); }
 
-#hdrReplyListButton .toolbarbutton-icon {
-	mask-image: url("Icons/list-reply.svg") !important;
-	background-color: #1e8bcd !important;
-}
-
-#hdrForwardButton .toolbarbutton-icon {
-	mask-image: url("Icons/forward.svg") !important;
-	background-color: #1e8bcd !important;
-}
-
-#hdrArchiveButton .toolbarbutton-icon {
-	mask-image: url("Icons/archive.svg") !important;
-	background-color: #8785a3 !important;
-}
-
-#hdrJunkButton .toolbarbutton-icon {
-	mask-image: url("Icons/junk.svg") !important;
-	background-color: #e16060 !important;
-}
-
-#hdrTrashButton .toolbarbutton-icon {
-	mask-image: url("Icons/trash.svg") !important;
-	background-color: #8785a3 !important;
-}
-
+#unifiedToolbarContent .write-message { --fb-action-icon: var(--fb-glyph-compose); }
+#unifiedToolbarContent :is(.get-messages, .synchronize) { --fb-action-icon: var(--fb-glyph-get-mail); }
+#unifiedToolbarContent .reply { --fb-action-icon: var(--fb-glyph-reply); }
+#unifiedToolbarContent .reply-all { --fb-action-icon: var(--fb-glyph-reply-all); }
+#unifiedToolbarContent .reply-to-list { --fb-action-icon: var(--fb-glyph-reply-list); }
+#unifiedToolbarContent :is(.forward-inline, .forward-attachment) { --fb-action-icon: var(--fb-glyph-forward); }
+#unifiedToolbarContent .archive { --fb-action-icon: var(--fb-glyph-archive); }
+#unifiedToolbarContent .junk { --fb-action-icon: var(--fb-glyph-junk); }
+#unifiedToolbarContent .delete { --fb-action-icon: var(--fb-glyph-trash); }
+#unifiedToolbarContent .tag-message { --fb-action-icon: var(--fb-glyph-tag); }
+#unifiedToolbarContent .folder-location { --fb-action-icon: var(--fb-glyph-folder); }
+#unifiedToolbarContent .quick-filter-bar { --fb-action-icon: var(--fb-glyph-filter); }
 
 /* =====================================================
    SEARCH BAR
@@ -1218,11 +1166,11 @@ global-search-bar {
 	forced-color-adjust: none;
 }
 
-.tab-icon-image:is([src*="/compact/inbox.svg"], [src*="/compact/mail.svg"], [src*="/compact/mail-secure.svg"]) { --fb-tab-icon: url("Icons/ic_fluent_mail_20_regular.svg"); }
-.tab-icon-image[src*="/compact/sent.svg"] { --fb-tab-icon: url("Icons/ic_fluent_send_20_regular.svg"); }
-.tab-icon-image[src*="/compact/draft.svg"] { --fb-tab-icon: url("Icons/tb/drafts.svg"); }
-.tab-icon-image[src*="/compact/outbox.svg"] { --fb-tab-icon: url("Icons/tb/send_clock.svg"); }
-.tab-icon-image[src*="/compact/template.svg"] { --fb-tab-icon: url("Icons/ic_fluent_document_edit_20_regular.svg"); }
+.tab-icon-image:is([src*="/compact/inbox.svg"], [src*="/compact/mail.svg"], [src*="/compact/mail-secure.svg"]) { --fb-tab-icon: var(--fb-glyph-mail); }
+.tab-icon-image[src*="/compact/sent.svg"] { --fb-tab-icon: var(--fb-glyph-sent); }
+.tab-icon-image[src*="/compact/draft.svg"] { --fb-tab-icon: var(--fb-glyph-drafts); }
+.tab-icon-image[src*="/compact/outbox.svg"] { --fb-tab-icon: var(--fb-glyph-outbox); }
+.tab-icon-image[src*="/compact/template.svg"] { --fb-tab-icon: var(--fb-glyph-template); }
 .tab-icon-image:is([src*="/compact/newsletter.svg"], [src*="/compact/rss.svg"]) { --fb-tab-icon: url("Icons/ic_fluent_news_20_regular.svg"); }
 .tab-icon-image:is([src*="/compact/globe.svg"], [src*="/compact/globe-secure.svg"]) { --fb-tab-icon: url("Icons/ic_fluent_globe_20_regular.svg"); }
 .tab-icon-image[src*="/compact/address-book.svg"] { --fb-tab-icon: url("Icons/ic_fluent_book_contacts_20_regular.svg"); }
@@ -1232,12 +1180,12 @@ global-search-bar {
 .tab-icon-image[src*="/compact/settings.svg"] { --fb-tab-icon: url("Icons/ic_fluent_settings_20_regular.svg"); }
 .tab-icon-image:is([src*="/compact/account-settings.svg"], [src*="/compact/user.svg"]) { --fb-tab-icon: url("Icons/tb/person.svg"); }
 .tab-icon-image[src="chrome://mozapps/skin/extensions/extension.svg"] { --fb-tab-icon: url("Icons/ic_fluent_puzzle_piece_20_regular.svg"); }
-.tab-icon-image[src*="/compact/folder.svg"] { --fb-tab-icon: url("Icons/folder.svg"); }
-.tab-icon-image[src*="/compact/spam.svg"] { --fb-tab-icon: url("Icons/junk.svg"); }
-.tab-icon-image[src*="/compact/trash.svg"] { --fb-tab-icon: url("Icons/trash.svg"); }
-.tab-icon-image[src*="/compact/archive.svg"] { --fb-tab-icon: url("Icons/archive.svg"); }
-.tab-icon-image[src*="/compact/folder-filter.svg"] { --fb-tab-icon: url("Icons/folder-search.svg"); }
-.tab-icon-image[src*="/compact/tag.svg"] { --fb-tab-icon: url("Icons/ic_fluent_tag_24_filled.svg"); }
+.tab-icon-image[src*="/compact/folder.svg"] { --fb-tab-icon: var(--fb-glyph-folder); }
+.tab-icon-image[src*="/compact/spam.svg"] { --fb-tab-icon: var(--fb-glyph-junk); }
+.tab-icon-image[src*="/compact/trash.svg"] { --fb-tab-icon: var(--fb-glyph-trash); }
+.tab-icon-image[src*="/compact/archive.svg"] { --fb-tab-icon: var(--fb-glyph-archive); }
+.tab-icon-image[src*="/compact/folder-filter.svg"] { --fb-tab-icon: var(--fb-glyph-search-folder); }
+.tab-icon-image[src*="/compact/tag.svg"] { --fb-tab-icon: var(--fb-glyph-tag); }
 
 /* =====================================================
    MENUS & POPUPS
@@ -3370,9 +3318,6 @@ tr[data-properties~="new"]:not([data-properties~="replied"], [data-properties~="
 		}
 	}
 
-	#placeholderNoMessages::before {
-		background-image: url("Icons/mail-dark.svg") !important;
-	}
 
 	/* Notification button text/icon colour fix */
 	.notification-button .button-text,
@@ -3388,10 +3333,6 @@ tr[data-properties~="new"]:not([data-properties~="replied"], [data-properties~="
 		fill: currentColor !important;
 	}
 
-	/* Filter and display button icons — dark variants */
-	#threadPaneDisplayButton {
-		background-image: url("Icons/list-dark.svg") !important;
-	}
 }
 
 /* Fix cards in 2-row view */
