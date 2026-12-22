@@ -60,11 +60,11 @@
 	/* Typography */
 	:root,
 	:root *:not(code, pre, kbd, samp, tt, .monospace, [style*="font-family"]) {
-		font-family: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", "Source Han Sans SC VF", "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei UI", system-ui, sans-serif !important;
+		font-family: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "Noto Sans SC", system-ui, sans-serif !important;
 	}
 
 	h1 {
-		font-family: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", "Source Han Sans SC VF", "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei UI", system-ui, sans-serif !important;
+		font-family: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "Noto Sans SC", system-ui, sans-serif !important;
 		font-weight: 600 !important;
 	}
 

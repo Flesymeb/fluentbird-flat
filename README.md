@@ -14,7 +14,7 @@ To return to the standard appearance, turn off `toolkit.legacyUserProfileCustomi
 
 ## Customize
 
-The light and dark design tokens in `userChrome.css` control the sidebar and tab surfaces. The sidebar and tab icon sections map controls to SVG assets from `Icons`. The interface uses Segoe UI Variable for Latin text and prefers Source Han Sans SC VF, Source Han Sans SC, Noto Sans SC, and Microsoft YaHei UI for characters outside that font, and the folder tree and message list use separate text sizes for headings, subjects, and metadata. Thunderbird updates can change the selectors used by custom themes. This fork was tested on Thunderbird 162.0 for Windows 11.
+The light and dark design tokens in `userChrome.css` control the sidebar and tab surfaces. The sidebar and tab icon sections map controls to SVG assets from `Icons`. The interface uses Segoe UI Variable for Latin text and uses Microsoft YaHei UI with a Noto Sans SC fallback for Chinese text, and the folder tree and message list use separate text sizes for headings, subjects, and metadata. Thunderbird updates can change the selectors used by custom themes. This fork was tested on Thunderbird 162.0 for Windows 11.
 
 ### Keep Mail and Calendar in the Spaces sidebar
 

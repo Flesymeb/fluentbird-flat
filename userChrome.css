@@ -112,8 +112,8 @@
 	--fb-divider-subtle: rgba(0, 0, 0, 0.06);
 
 	/* Typography */
-	--fb-font: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", "Source Han Sans SC VF", "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei UI", system-ui, sans-serif;
-	--fb-font-display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", "Source Han Sans SC VF", "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei UI", system-ui, sans-serif;
+	--fb-font: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "Noto Sans SC", system-ui, sans-serif;
+	--fb-font-display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "Noto Sans SC", system-ui, sans-serif;
 	--fb-text-caption: 0.8571rem;   /* 12px */
 	--fb-text-body: 1rem;           /* 14px */
 	--fb-text-subtitle2: 1.1429rem; /* 16px */
