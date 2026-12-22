@@ -1,6 +1,6 @@
 /* FLUENTBIRD - A FLUENT DESIGN THEME FOR THUNDERBIRD  */
 /*     Created by Danny King - www.dannyking.co.uk     */
-/*                   v2.0.0 RELEASE                    */
+/*                   Flat fork from 2.0.0                    */
 /*        DISTRIBUTED UNDER THE MIT LICENSE            */
 /*  Menu icons: Fluent UI System Icons (Microsoft, MIT) */
 
@@ -34,7 +34,7 @@
 	/* Surfaces */
 	--fb-control-bg: #ffffff;
 	--fb-control-bg-hover: #f1f0f0;
-	--fb-tab-selected-bg: #ffffffb8;
+	--fb-tab-selected-bg: #ffffff;
 	--fb-card-selected-bg: #cde6f7;
 	--fb-card-selected-unfocused-bg: #e1e1e1;
 	--fb-folder-selected-bg: #e1e1e1;
@@ -84,8 +84,8 @@
 
 	/* Compose window */
 	--fb-compose-header-bg: #fafafa;
-	--fb-folder-pane-mica: rgba(250, 250, 250, 0.75);
-	--fb-folder-pane-inactive: #f3f3f3;
+	--fb-rail-bg: #f3f5f8;
+	--fb-rail-selected-bg: #deebfc;
 	--fb-divider-subtle: rgba(0, 0, 0, 0.06);
 
 	/* Typography */
@@ -163,7 +163,7 @@
 }
 
 .tabmail-tab[selected="true"] {
-	box-shadow: 0 2px 8px -5px #9c9c9c !important;
+	box-shadow: none !important;
 }
 
 .tab-background[selected="true"] {
@@ -195,63 +195,55 @@
    ===================================================== */
 
 #spacesToolbar {
-	background-color: #fff0 !important;
-	background-image: none !important;
-	border: 0px !important;
+	--spaces-bg-image: none;
 }
 
-/* Hide default icon images */
-#mailButton img,
-#addressBookButton img,
-#calendarButton img,
-#tasksButton img,
-#chatButton img,
-#settingsButton img,
+@media (forced-colors: none) {
+	#spacesToolbar {
+		--spaces-bg-color: var(--fb-rail-bg);
+		--spaces-button-text-color: var(--fb-text-secondary);
+		--spaces-button-active-text-color: var(--fb-accent);
+		--spaces-button-active-bg-color: var(--fb-rail-selected-bg);
+	}
+}
+
+#mailButton        { --fb-space-icon: url("Icons/ic_fluent_mail_20_regular.svg"); }
+#addressBookButton { --fb-space-icon: url("Icons/ic_fluent_book_contacts_20_regular.svg"); }
+#calendarButton    { --fb-space-icon: url("Icons/ic_fluent_calendar_ltr_20_regular.svg"); }
+#tasksButton       { --fb-space-icon: url("Icons/ic_fluent_task_list_ltr_20_regular.svg"); }
+#chatButton        { --fb-space-icon: url("Icons/ic_fluent_chat_20_regular.svg"); }
+#settingsButton    { --fb-space-icon: url("Icons/ic_fluent_settings_20_regular.svg"); }
+
+:is(#mailButton, #addressBookButton, #calendarButton, #tasksButton, #chatButton, #settingsButton) {
+	& > img {
+		display: none !important;
+	}
+
+	/* Keep Thunderbird's density and current-space states. */
+	&::before {
+		content: "";
+		display: block;
+		inline-size: var(--spaces-icon-size);
+		block-size: var(--spaces-icon-size);
+		background-color: currentColor;
+		mask: var(--fb-space-icon) center / contain no-repeat;
+		forced-color-adjust: none;
+	}
+}
+
 #folderPaneGetMessages img {
 	display: none !important;
 }
 
-/* Shared settings for every spaces button */
-#mailButton,
-#addressBookButton,
-#calendarButton,
-#tasksButton,
-#chatButton,
-#settingsButton,
-#folderPaneGetMessages {
-	background-repeat: no-repeat !important;
-	background-size: 20px 20px !important;
-	background-position: center !important;
-	width: 30px !important;
+#folderPaneGetMessages::before {
+	content: "";
+	display: block;
+	inline-size: 16px;
+	block-size: 16px;
+	background-color: currentColor;
+	mask: url("Icons/ic_fluent_arrow_sync_20_regular.svg") center / contain no-repeat;
+	forced-color-adjust: none;
 }
-
-#mailButton,
-#addressBookButton,
-#calendarButton,
-#tasksButton,
-#chatButton,
-#settingsButton {
-	filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.3)) !important;
-}
-
-#mailButton        { background-image: url("Icons/mail-col.svg") !important; }
-#addressBookButton { background-image: url("Icons/contact-col.svg") !important; }
-#tasksButton       { background-image: url("Icons/tasks-col.svg") !important; }
-#chatButton        { background-image: url("Icons/chat-col.svg") !important; }
-#settingsButton    { background-image: url("Icons/settings.svg") !important; }
-#folderPaneGetMessages { background-image: url("Icons/sync.svg") !important; }
-
-/* Calendar */
-#calendarButton {
-	background-image: url("Icons/ic_fluent_calendar_20_color.svg") !important;
-}
-
-/* Hide settings button label text */
-.settings-btn-container #settingsButton,
-.settings-btn-container:hover #settingsButton {
-	color: #fff0 !important;
-}
-
 
 /* =====================================================
    FOLDER TREE
@@ -1182,48 +1174,37 @@ global-search-bar {
 
 
 /* =====================================================
-   TAB ICONS — full colour
+   TAB ICONS
    ===================================================== */
 
-/* Shared sizing for every tab icon */
 .tab-icon-image {
 	width: 16px !important;
 	height: 16px !important;
-	stroke: #fff0 !important;
+	stroke: transparent !important;
 }
 
-/* Fluent colour icons */
-.tab-icon-image:is([src*="/compact/inbox.svg"], [src*="/compact/mail.svg"], [src*="/compact/mail-secure.svg"])
-	{ content: url("Icons/ic_fluent_mail_16_color.svg") !important; }
-.tab-icon-image[src*="/compact/sent.svg"]
-	{ content: url("Icons/ic_fluent_send_16_color.svg") !important; }
-.tab-icon-image[src*="/compact/draft.svg"]
-	{ content: url("Icons/ic_fluent_drafts_16_color.svg") !important; }
-.tab-icon-image[src*="/compact/outbox.svg"]
-	{ content: url("Icons/ic_fluent_send_clock_20_color.svg") !important; }
-.tab-icon-image[src*="/compact/template.svg"]
-	{ content: url("Icons/ic_fluent_document_edit_16_color.svg") !important; }
-.tab-icon-image:is([src*="/compact/newsletter.svg"], [src*="/compact/rss.svg"])
-	{ content: url("Icons/ic_fluent_news_16_color.svg") !important; }
-.tab-icon-image:is([src*="/compact/globe.svg"], [src*="/compact/globe-secure.svg"])
-	{ content: url("Icons/ic_fluent_globe_20_color.svg") !important; }
-.tab-icon-image[src*="/compact/address-book.svg"]
-	{ content: url("Icons/ic_fluent_book_contacts_16_color.svg") !important; }
-.tab-icon-image[src*="/compact/calendar.svg"]
-	{ content: url("Icons/ic_fluent_calendar_16_color.svg") !important; }
-.tab-icon-image:is([src*="/compact/tasks.svg"], [src*="/compact/checkbox.svg"])
-	{ content: url("Icons/ic_fluent_clipboard_task_16_color.svg") !important; }
-.tab-icon-image[src*="/compact/chat.svg"]
-	{ content: url("Icons/ic_fluent_chat_16_color.svg") !important; }
-.tab-icon-image[src*="/compact/settings.svg"]
-	{ content: url("Icons/ic_fluent_settings_16_color.svg") !important; }
-.tab-icon-image:is([src*="/compact/account-settings.svg"], [src*="/compact/user.svg"])
-	{ content: url("Icons/ic_fluent_person_16_color.svg") !important; }
-.tab-icon-image[src*="chrome://mozapps/skin/extensions/extension.svg"]
-	{ content: url("Icons/ic_fluent_puzzle_piece_16_color.svg") !important; }
-
-/* Folder-tree icons and colours */
+/* Mask known icons so they follow their tab text color in either theme. */
 .tab-icon-image:is(
+	[src*="/compact/inbox.svg"],
+	[src*="/compact/mail.svg"],
+	[src*="/compact/mail-secure.svg"],
+	[src*="/compact/sent.svg"],
+	[src*="/compact/draft.svg"],
+	[src*="/compact/outbox.svg"],
+	[src*="/compact/template.svg"],
+	[src*="/compact/newsletter.svg"],
+	[src*="/compact/rss.svg"],
+	[src*="/compact/globe.svg"],
+	[src*="/compact/globe-secure.svg"],
+	[src*="/compact/address-book.svg"],
+	[src*="/compact/calendar.svg"],
+	[src*="/compact/tasks.svg"],
+	[src*="/compact/checkbox.svg"],
+	[src*="/compact/chat.svg"],
+	[src*="/compact/settings.svg"],
+	[src*="/compact/account-settings.svg"],
+	[src*="/compact/user.svg"],
+	[src="chrome://mozapps/skin/extensions/extension.svg"],
 	[src*="/compact/folder.svg"],
 	[src*="/compact/spam.svg"],
 	[src*="/compact/trash.svg"],
@@ -1232,36 +1213,43 @@ global-search-bar {
 	[src*="/compact/tag.svg"]
 ) {
 	content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'/%3E") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
+	background-color: currentColor !important;
+	mask: var(--fb-tab-icon) center / 16px 16px no-repeat !important;
+	forced-color-adjust: none;
 }
 
-.tab-icon-image[src*="/compact/folder.svg"]        { mask-image: url("Icons/folder.svg") !important;        background-color: #ffcc42 !important; }
-.tab-icon-image[src*="/compact/spam.svg"]          { mask-image: url("Icons/junk.svg") !important;          background-color: #df4646 !important; }
-.tab-icon-image[src*="/compact/trash.svg"]         { mask-image: url("Icons/trash.svg") !important;         background-color: #8785a3 !important; }
-.tab-icon-image[src*="/compact/archive.svg"]       { mask-image: url("Icons/archive.svg") !important;       background-color: #8785a3 !important; }
-.tab-icon-image[src*="/compact/folder-filter.svg"] { mask-image: url("Icons/folder-search.svg") !important; background-color: #1da0e4 !important; }
-.tab-icon-image[src*="/compact/tag.svg"]           { mask-image: url("Icons/ic_fluent_tag_24_filled.svg") !important; background-color: #5aa4ef !important; }
-
+.tab-icon-image:is([src*="/compact/inbox.svg"], [src*="/compact/mail.svg"], [src*="/compact/mail-secure.svg"]) { --fb-tab-icon: url("Icons/ic_fluent_mail_20_regular.svg"); }
+.tab-icon-image[src*="/compact/sent.svg"] { --fb-tab-icon: url("Icons/ic_fluent_send_20_regular.svg"); }
+.tab-icon-image[src*="/compact/draft.svg"] { --fb-tab-icon: url("Icons/tb/drafts.svg"); }
+.tab-icon-image[src*="/compact/outbox.svg"] { --fb-tab-icon: url("Icons/tb/send_clock.svg"); }
+.tab-icon-image[src*="/compact/template.svg"] { --fb-tab-icon: url("Icons/ic_fluent_document_edit_20_regular.svg"); }
+.tab-icon-image:is([src*="/compact/newsletter.svg"], [src*="/compact/rss.svg"]) { --fb-tab-icon: url("Icons/ic_fluent_news_20_regular.svg"); }
+.tab-icon-image:is([src*="/compact/globe.svg"], [src*="/compact/globe-secure.svg"]) { --fb-tab-icon: url("Icons/ic_fluent_globe_20_regular.svg"); }
+.tab-icon-image[src*="/compact/address-book.svg"] { --fb-tab-icon: url("Icons/ic_fluent_book_contacts_20_regular.svg"); }
+.tab-icon-image[src*="/compact/calendar.svg"] { --fb-tab-icon: url("Icons/ic_fluent_calendar_ltr_20_regular.svg"); }
+.tab-icon-image:is([src*="/compact/tasks.svg"], [src*="/compact/checkbox.svg"]) { --fb-tab-icon: url("Icons/ic_fluent_task_list_ltr_20_regular.svg"); }
+.tab-icon-image[src*="/compact/chat.svg"] { --fb-tab-icon: url("Icons/ic_fluent_chat_20_regular.svg"); }
+.tab-icon-image[src*="/compact/settings.svg"] { --fb-tab-icon: url("Icons/ic_fluent_settings_20_regular.svg"); }
+.tab-icon-image:is([src*="/compact/account-settings.svg"], [src*="/compact/user.svg"]) { --fb-tab-icon: url("Icons/tb/person.svg"); }
+.tab-icon-image[src="chrome://mozapps/skin/extensions/extension.svg"] { --fb-tab-icon: url("Icons/ic_fluent_puzzle_piece_20_regular.svg"); }
+.tab-icon-image[src*="/compact/folder.svg"] { --fb-tab-icon: url("Icons/folder.svg"); }
+.tab-icon-image[src*="/compact/spam.svg"] { --fb-tab-icon: url("Icons/junk.svg"); }
+.tab-icon-image[src*="/compact/trash.svg"] { --fb-tab-icon: url("Icons/trash.svg"); }
+.tab-icon-image[src*="/compact/archive.svg"] { --fb-tab-icon: url("Icons/archive.svg"); }
+.tab-icon-image[src*="/compact/folder-filter.svg"] { --fb-tab-icon: url("Icons/folder-search.svg"); }
+.tab-icon-image[src*="/compact/tag.svg"] { --fb-tab-icon: url("Icons/ic_fluent_tag_24_filled.svg"); }
 
 /* =====================================================
    MENUS & POPUPS
    ===================================================== */
 
-/* Surface */
-@media not (-moz-windows-mica-popups) {
-	menupopup,
-	panel {
-		--panel-background-color: var(--fb-menu-bg) !important;
-		--panel-text-color: var(--fb-menu-text) !important;
-		--panel-border-color: var(--fb-menu-stroke) !important;
-		--panel-border-radius: var(--fb-radius-lg) !important;
-	}
-}
-
+/* Solid backgrounds for menus and panels. */
 menupopup,
 panel {
+	--panel-background-color: var(--fb-menu-bg) !important;
+	--panel-text-color: var(--fb-menu-text) !important;
+	--panel-border-color: var(--fb-menu-stroke) !important;
+	--panel-border-radius: var(--fb-radius-lg) !important;
 	--panel-background-color-dimmed: var(--fb-menu-item-hover) !important;
 	--panel-background-color-dimmed-further: var(--fb-menu-item-pressed) !important;
 	--panel-separator-color: var(--fb-menu-separator) !important;
@@ -3299,85 +3287,6 @@ tr[data-properties~="new"]:not([data-properties~="replied"], [data-properties~="
 
 
 /* =====================================================
-   SIDEBAR MICA
-   ===================================================== */
-
-@media (-moz-windows-mica) and (-moz-windows-accent-color-in-titlebar: 0) {
-	/* See-through layers behind the sidebars */
-	#messengerBody,
-	#tabmail-container,
-	#tabmail,
-	#tabmail-tabbox,
-	#tabpanelcontainer,
-	#tabpanelcontainer > [id^="mail3PaneTab"],
-	#tabpanelcontainer > [id^="mail3PaneTab"] > stack,
-	:root:has(body > #folderPane),
-	body:has(> #folderPane),
-	#calendarTabPanel,
-	#calendarContent,
-	#chatTabPanel,
-	#chatPanel {
-		background-color: transparent !important;
-		background-image: none !important;
-	}
-
-	/* Everything else stays solid */
-	#messengerBody > :not(#tabmail-container),
-	#tabmail-container > :not(#tabmail),
-	#tabpanelcontainer > :not([id^="mail3PaneTab"], #calendarTabPanel, #chatTabPanel) {
-		background-color: var(--color-surface-lower) !important;
-	}
-
-	#calendarDisplayBox,
-	#chat-view-toolbox,
-	#conversationsBox,
-	#contextPane {
-		background-color: var(--color-surface-base) !important;
-	}
-
-	/* Sidebars: Mica with a light frosted layer */
-	#folderPane,
-	#calSidebar,
-	#listPaneBox {
-		background-color: var(--fb-folder-pane-mica) !important;
-		background-image: none !important;
-	}
-
-	/* Window not focused: Windows shows no Mica, so use a solid tone */
-	:root:-moz-window-inactive :is(#folderPane, #calSidebar, #listPaneBox) {
-		background-color: var(--fb-folder-pane-inactive) !important;
-	}
-
-	/* No lines or fills between the folder pane header and the list */
-	#folderPaneHeaderBar,
-	#folderTree,
-	#folderTree > li:first-of-type,
-	#folderTree > li:first-of-type > .mode-container,
-	#calendar-panel,
-	#contactlistbox {
-		background-color: transparent !important;
-		background-image: none !important;
-		border-color: transparent !important;
-		box-shadow: none !important;
-	}
-
-	#folderPaneHeaderBar::before,
-	#folderPaneHeaderBar::after,
-	#folderTree::before,
-	#folderTree::after {
-		display: none !important;
-	}
-
-	#folderPane > :not(#folderTree, #dropIndicator),
-	#folderTree > li:first-of-type > :not(ul),
-	#folderTree > li:first-of-type > :not(ul) * {
-		border-block-color: transparent !important;
-		box-shadow: none !important;
-	}
-}
-
-
-/* =====================================================
    FOCUS & MOTION
    ===================================================== */
 
@@ -3419,7 +3328,7 @@ tr[data-properties~="new"]:not([data-properties~="replied"], [data-properties~="
 
 		--fb-control-bg: #3a3a3a;
 		--fb-control-bg-hover: #272727;
-		--fb-tab-selected-bg: #262629b8;
+		--fb-tab-selected-bg: #303238;
 		--fb-card-selected-bg: #1e3a55;
 		--fb-card-selected-unfocused-bg: #3d3d3d;
 		--fb-folder-selected-bg: #515151;
@@ -3445,8 +3354,8 @@ tr[data-properties~="new"]:not([data-properties~="replied"], [data-properties~="
 		--fb-card-divider: #3d3d3d;
 		--fb-card-hover-bg: #2e2e2e;
 		--fb-compose-header-bg: #1f1f1f;
-		--fb-folder-pane-mica: rgba(44, 44, 44, 0.75);
-		--fb-folder-pane-inactive: #2c2c2c;
+		--fb-rail-bg: #22252b;
+		--fb-rail-selected-bg: #283e58;
 		--fb-divider-subtle: rgba(255, 255, 255, 0.08);
 		--fb-shadow-2: 0 0 2px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.28);
 		--fb-shadow-4: 0 0 2px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.28);
