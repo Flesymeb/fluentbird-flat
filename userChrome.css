@@ -941,13 +941,14 @@ details > summary {
    MESSAGE HEADER & READING PANE
    ===================================================== */
 
-/* Put the subject first, followed by sender, date and recipient summary.
-   The full-header mode keeps Thunderbird's original information order. */
+/* The native wrappers are flex containers. Flatten them in normal header
+   mode so the sender, date, recipients, and actions use separate grid slots. */
 #messageHeader:not([show_header_mode="all"]) {
-	grid-template-columns: minmax(0, 1fr) auto;
-	gap: 8px 12px;
-	padding: 14px clamp(14px, 3vw, 22px) 8px;
-	background-color: var(--fb-card-bg);
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr) auto !important;
+	gap: 7px 12px !important;
+	padding: 12px clamp(14px, 3vw, 22px) 8px !important;
+	background-color: var(--fb-card-bg) !important;
 }
 
 #messageHeader:not([show_header_mode="all"]) > .message-header-row {
@@ -957,11 +958,12 @@ details > summary {
 #messageHeader:not([show_header_mode="all"]) > #headerSubjectSecurityContainer {
 	grid-row: 1;
 	column-gap: 8px;
-	align-items: start;
+	align-items: start !important;
+	margin-block-end: 2px;
 }
 
 #messageHeader:not([show_header_mode="all"]) > :is(#headerSenderToolbarContainer, #expandedtoRow):not([hidden]) {
-	display: contents;
+	display: contents !important;
 }
 
 #messageHeader:not([show_header_mode="all"]) #expandedfromRow {
@@ -972,22 +974,47 @@ details > summary {
 
 #messageHeader:not([show_header_mode="all"]) #dateLabel {
 	grid-area: 2 / 2;
+	justify-self: end;
 	align-self: center;
-	color: var(--fb-text-secondary);
+	color: var(--fb-text-secondary) !important;
+	font-size: var(--fb-text-caption) !important;
 	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
 }
 
 #messageHeader:not([show_header_mode="all"]) #expandedtoRow > .header-row-grow {
 	grid-area: 3 / 1 / 4 / -1;
 	min-inline-size: 0;
-	padding: 5px 10px;
-	border-radius: var(--fb-radius-md);
-	background-color: var(--fb-subtle-bg);
+	padding: 0 !important;
+	background-color: transparent !important;
+	font-size: var(--fb-text-caption) !important;
+}
+
+#messageHeader:not([show_header_mode="all"]) #expandedtoRow .message-header-label {
+	color: var(--fb-text-secondary) !important;
+	margin-block-start: 0 !important;
+	font-weight: var(--fb-weight-regular) !important;
 }
 
 #messageHeader:not([show_header_mode="all"]) #header-view-toolbox {
 	grid-area: 4 / 1 / 5 / -1;
-	justify-content: end;
+	justify-content: start !important;
+	margin-block-start: 1px !important;
+	padding-block-start: 3px;
+	border-block-start: 1px solid var(--fb-card-divider);
+}
+
+#messageHeader:not([show_header_mode="all"]) #header-view-toolbar {
+	justify-content: start !important;
+	column-gap: 5px !important;
+}
+
+#messageHeader:not([show_header_mode="all"]) :is(#hdrArchiveButton, #hdrJunkButton, #hdrTrashButton) .toolbarbutton-text {
+	display: none !important;
+}
+
+#messageHeader:not([show_header_mode="all"]) .recipient-address-book-button:not(:hover, :focus-visible) {
+	background-color: var(--fb-text-secondary) !important;
 }
 
 #expandedsubjectBox {
@@ -1009,7 +1036,7 @@ details > summary {
 }
 
 #expandedfromBox .recipient-avatar {
-	--recipient-avatar-size: 34px;
+	--recipient-avatar-size: 30px;
 	font-size: var(--fb-text-body) !important;
 	color: #fff !important;
 	background-color: #69797e !important;
@@ -1020,14 +1047,14 @@ details > summary {
 }
 
 #expandedfromBox .recipient-multi-line-name {
-	font-size: var(--fb-text-subtitle2) !important;
-	font-weight: var(--fb-weight-emphasis);
+	font-size: var(--fb-text-body) !important;
+	font-weight: var(--fb-weight-emphasis) !important;
 }
 
 #expandedfromBox .recipient-multi-line-address {
-	font-size: var(--fb-text-caption);
-	color: var(--fb-text-secondary);
-	opacity: 1;
+	font-size: var(--fb-text-caption) !important;
+	color: var(--fb-text-secondary) !important;
+	opacity: 1 !important;
 }
 
 /* Thunderbird uses its selected-item blue for recipient hover by default. */
