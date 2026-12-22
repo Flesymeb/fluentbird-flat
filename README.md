@@ -14,14 +14,14 @@ To return to the standard appearance, turn off `toolkit.legacyUserProfileCustomi
 
 ## Customize
 
-The light and dark design tokens in `userChrome.css` control the sidebar and tab surfaces. The sidebar and tab icon sections map controls to SVG assets from `Icons`. Thunderbird updates can change the selectors used by custom themes. This fork was tested on Thunderbird 162.0 for Windows 11.
+The light and dark design tokens in `userChrome.css` control the sidebar and tab surfaces. The sidebar and tab icon sections map controls to SVG assets from `Icons`. The interface uses Segoe UI Variable with Microsoft YaHei UI as a fallback, and the folder tree and message list use separate text sizes for headings, subjects, and metadata. Thunderbird updates can change the selectors used by custom themes. This fork was tested on Thunderbird 162.0 for Windows 11.
 
-### Hide Address Book and Tasks from the mail workspace
+### Keep Mail and Calendar in the Spaces sidebar
 
-Add this block to your profile's `custom.css` and restart. The two Spaces buttons still appear when focused from the keyboard or when their space is active. The Contacts quick filter remains visible while engaged.
+Add this block to your profile's `custom.css` and restart. The Address Book, Tasks, and Chat buttons still appear when focused from the keyboard or when their space is active. The Contacts quick filter remains visible while engaged.
 
 ```css
-#spacesToolbar :is(#addressBookButton, #tasksButton):not(:focus, .current) {
+#spacesToolbar :is(#addressBookButton, #tasksButton, #chatButton):not(:focus, .current) {
 	position: absolute !important;
 	inline-size: 1px !important;
 	block-size: 1px !important;
